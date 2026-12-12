@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fulya Çiçekçilik &amp; Organizasyon</title>
+<meta name="claude:search" content="Fulya Çiçekçilik &amp; Organizasyon için Türkçe tanıtım web sitesi. Ziyaretçi çiçek aranjmanlarını kategoriye göre filtreler, düğün ve organizasyon hizmetlerini inceler, iletişim formu doldurur. Pembe ve yeşil tonlarında, çiçekçi ve etkinlik firması sitesi örneğidir.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="#ana" class="logo">Fulya Çiçekçilik<small>&amp; Organizasyon</small></a>
+<nav><ul id="menu">
+<li><a href="#hizmetler">Hizmetler</a></li>
+<li><a href="#urunler">Çiçekler</a></li>
+<li><a href="#hakkimizda">Hakkımızda</a></li>
+<li><a href="#iletisim">İletişim</a></li>
+</ul></nav>
+<button class="burger" id="burger" aria-label="Menü">☰</button>
+</div></header>
+
+<main id="ana">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Her anınıza <span>çiçek gibi</span> güzellik katıyoruz</h1>
+<p>Taze çiçek aranjmanlarından hayalinizdeki düğün ve organizasyonlara kadar, özel günlerinizi unutulmaz kılıyoruz.</p>
+<div class="btns"><a class="btn" href="#urunler">Çiçeklerimiz</a><a class="btn ghost" href="#iletisim">Teklif Alın</a></div>
+</div>
+<div class="bloom" aria-hidden="true">💐</div>
+</div></div>
+
+<section id="hizmetler"><div class="wrap">
+<div class="title"><h2>Hizmetlerimiz</h2><p>Çiçekten organizasyona, tek elden çözüm</p></div>
+<div class="grid">
+<div class="card"><div class="ic">💍</div><h3>Düğün &amp; Nişan</h3><p>Gelin çiçeği, masa ve salon süslemesi, nikâh çiçekleri.</p></div>
+<div class="card"><div class="ic">🌹</div><h3>Özel Gün Buketleri</h3><p>Doğum günü, yıl dönümü ve sevgililer günü için özenle hazırlanmış buketler.</p></div>
+<div class="card"><div class="ic">🏢</div><h3>Kurumsal Çözümler</h3><p>Açılış, fuar ve ofis için düzenli çiçek ve organizasyon hizmeti.</p></div>
+<div class="card"><div class="ic">🕊️</div><h3>Taziye &amp; Cenaze</h3><p>Saygılı ve zarif çelenk ile taziye çiçekleri, hızlı teslimat.</p></div>
+</div></div></section>
+
+<section id="urunler" class="alt"><div class="wrap">
+<div class="title"><h2>Çiçek Koleksiyonumuz</h2><p>Kategoriye göre keşfedin</p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-f="hepsi">Tümü</button>
+<button class="chip" data-f="buket">Buketler</button>
+<button class="chip" data-f="aranjman">Aranjmanlar</button>
+<button class="chip" data-f="saksi">Saksı Çiçekleri</button>
+</div>
+<div class="grid" id="products"></div>
+</div></section>
+
+<section id="hakkimizda"><div class="wrap about">
+<div>
+<h2 style="font-size:2.2rem;margin-bottom:16px">Hakkımızda</h2>
+<p>Fulya Çiçekçilik &amp; Organizasyon, çiçeğe duyduğumuz sevgiyle yola çıktı. Her gün taze gelen çiçeklerle, size ve sevdiklerinize özel tasarımlar hazırlıyoruz.</p>
+<p>Deneyimli ekibimiz, düğünden kurumsal etkinliğe kadar her organizasyonu baştan sona planlar ve titizlikle uygular.</p>
+<a class="btn" href="#iletisim">Bizimle Tanışın</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-n="15">0</b>Yıllık Tecrübe</div>
+<div class="stat"><b data-n="1200">0</b>Mutlu Düğün &amp; Etkinlik</div>
+<div class="stat"><b data-n="50">0</b>Çiçek Çeşidi</div>
+<div class="stat"><b data-n="100">0</b>% Taze Çiçek</div>
+</div>
+</div></section>
+
+<section id="iletisim" class="alt"><div class="wrap">
+<div class="title"><h2>İletişim</h2><p>Siparişiniz veya organizasyon talebiniz için bize yazın</p></div>
+<div class="contact">
+<ul>
+<li>📍 Adres bilginizi buraya ekleyin</li>
+<li>📞 Telefon numaranızı buraya ekleyin</li>
+<li>✉️ info@ornek-adres.com</li>
+<li>🕘 Her gün 08:30 – 20:00</li>
+</ul>
+<form id="form" novalidate>
+<input id="ad" placeholder="Adınız Soyadınız" required>
+<input id="tel" type="tel" placeholder="Telefon">
+<select id="konu"><option>Çiçek Siparişi</option><option>Düğün / Nişan</option><option>Kurumsal Organizasyon</option><option>Diğer</option></select>
+<textarea id="msg" rows="4" placeholder="Mesajınız" required></textarea>
+<button class="btn" type="submit">Gönder</button>
+<div id="ok" role="status"></div>
+</form>
+</div></div></section>
+</main>
+
+<footer>© <span id="yil"></span> Fulya Çiçekçilik &amp; Organizasyon · Tüm hakları saklıdır.</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
