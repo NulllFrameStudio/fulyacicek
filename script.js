@@ -8,7 +8,7 @@ const data=[
 {n:"Barış Çiçeği Saksı",t:"saksi",e:"🪴",p:"380 ₺",c:"#d6ecd9"},
 {n:"Kaktüs Seti",t:"saksi",e:"🌵",p:"290 ₺",c:"#d4ecdc"},
 {n:"Çikolata",t:"cikolata",e:"🍫",p:"290 ₺",c:"#ebd3d7"},
-{n:"Kalpli Çikolata",t:"cikolata",e:"💖",p:"390 ₺",c:"#ebd3d7"},
+{n:"Kalpli Çikolata",t:"cikolata",e:"💖",p:"390 ₺",c:"#ebd3d7"}
 ];
 const box=document.getElementById('products');
 function render(f){
