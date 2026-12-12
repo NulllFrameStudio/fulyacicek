@@ -18,20 +18,48 @@ function render(f){
 render('hepsi');
 document.getElementById('filters').addEventListener('click',e=>{
   const b=e.target.closest('.chip'); if(!b) return;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
-  b.classList.add('on'); render(b.dataset.f);
+  document.querySelectorAll('.chip').forEach(c=>{
+    c.classList.remove('on');
+    c.setAttribute('aria-pressed','false');
+  });
+  b.classList.add('on');
+  b.setAttribute('aria-pressed','true');
+  render(b.dataset.f);
 });
 const menu=document.getElementById('menu');
-document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
-menu.addEventListener('click',()=>menu.classList.remove('open'));
+const burger=document.getElementById('burger');
+burger.onclick=()=>{
+  const open=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',String(open));
+  burger.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');
+};
+menu.addEventListener('click',()=>{
+  menu.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+  burger.setAttribute('aria-label','Menüyü aç');
+});
 document.getElementById('yil').textContent=new Date().getFullYear();
 // Sayaç animasyonu
-const io=new IntersectionObserver(es=>es.forEach(en=>{
-  if(!en.isIntersecting) return; io.unobserve(en.target);
-  const el=en.target,max=+el.dataset.n;let v=0;const step=Math.max(1,Math.ceil(max/60));
-  const id=setInterval(()=>{v=Math.min(max,v+step);el.textContent=v.toLocaleString('tr-TR');if(v>=max)clearInterval(id)},25);
-}),{threshold:.5});
-document.querySelectorAll('[data-n]').forEach(el=>io.observe(el));
+const counters=document.querySelectorAll('[data-n]');
+function animateCounter(el){
+  const max=+el.dataset.n,suffix=el.dataset.suffix||'';let v=0;
+  const step=Math.max(1,Math.ceil(max/60));
+  const id=setInterval(()=>{
+    v=Math.min(max,v+step);
+    el.textContent=v.toLocaleString('tr-TR')+suffix;
+    if(v>=max)clearInterval(id);
+  },25);
+}
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting) return;
+    io.unobserve(en.target);
+    animateCounter(en.target);
+  }),{threshold:.5});
+  counters.forEach(el=>io.observe(el));
+}else{
+  counters.forEach(animateCounter);
+}
 // Form
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();

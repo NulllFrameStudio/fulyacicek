@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Fulya Çiçekçilik &amp; Organizasyon</title>
-<meta name="claude:search" content="Fulya Çiçekçilik &amp; Organizasyon için Türkçe tanıtım web sitesi. Ziyaretçi çiçek aranjmanlarını kategoriye göre filtreler, düğün ve organizasyon hizmetlerini inceler, iletişim formu doldurur. Pembe ve yeşil tonlarında, çiçekçi ve etkinlik firması sitesi örneğidir.">
+<meta name="description" content="Fulya Çiçekçilik &amp; Organizasyon; buket, çiçek aranjmanı, düğün, nişan ve kurumsal organizasyon hizmetleri sunar.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8f6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🌸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&amp;family=Nunito:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +21,7 @@
 <li><a href="#hakkimizda">Hakkımızda</a></li>
 <li><a href="#iletisim">İletişim</a></li>
 </ul></nav>
-<button class="burger" id="burger" aria-label="Menü">☰</button>
+<button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-controls="menu" aria-expanded="false">☰</button>
 </div></header>
 
 <main id="ana">
@@ -43,27 +46,27 @@
 <section id="urunler" class="alt"><div class="wrap">
 <div class="title"><h2>Çiçek Koleksiyonumuz</h2><p>Kategoriye göre keşfedin</p></div>
 <div class="filters" id="filters">
-<button class="chip on" data-f="hepsi">Tümü</button>
-<button class="chip" data-f="buket">Buketler</button>
-<button class="chip" data-f="aranjman">Aranjmanlar</button>
-<button class="chip" data-f="saksi">Saksı Çiçekleri</button>
-<button class="chip" data-f="cikolata">Çikolatalar</button>
+<button class="chip on" type="button" data-f="hepsi" aria-pressed="true">Tümü</button>
+<button class="chip" type="button" data-f="buket" aria-pressed="false">Buketler</button>
+<button class="chip" type="button" data-f="aranjman" aria-pressed="false">Aranjmanlar</button>
+<button class="chip" type="button" data-f="saksi" aria-pressed="false">Saksı Çiçekleri</button>
+<button class="chip" type="button" data-f="cikolata" aria-pressed="false">Çikolatalar</button>
 </div>
 <div class="grid" id="products"></div>
 </div></section>
 
 <section id="hakkimizda"><div class="wrap about">
 <div>
-<h2 style="font-size:2.2rem;margin-bottom:16px">Hakkımızda</h2>
+<h2 class="about-title">Hakkımızda</h2>
 <p>Fulya Çiçekçilik &amp; Organizasyon, çiçeğe duyduğumuz sevgiyle yola çıktı. Her gün taze gelen çiçeklerle, size ve sevdiklerinize özel tasarımlar hazırlıyoruz.</p>
 <p>Deneyimli ekibimiz, düğünden kurumsal etkinliğe kadar her organizasyonu baştan sona planlar ve titizlikle uygular.</p>
 <a class="btn" href="#iletisim">Bizimle Tanışın</a>
 </div>
 <div class="stats">
-<div class="stat"><b data-n="15">0</b>Yıllık Tecrübe</div>
-<div class="stat"><b data-n="1200">0</b>Mutlu Düğün &amp; Etkinlik</div>
-<div class="stat"><b data-n="50">0</b>Çiçek Çeşidi</div>
-<div class="stat"><b data-n="100">0</b>% Taze Çiçek</div>
+<div class="stat"><b data-n="15" data-suffix="">0</b><span>Yıllık Tecrübe</span></div>
+<div class="stat"><b data-n="1200" data-suffix="">0</b><span>Mutlu Düğün &amp; Etkinlik</span></div>
+<div class="stat"><b data-n="50" data-suffix="">0</b><span>Çiçek Çeşidi</span></div>
+<div class="stat"><b data-n="100" data-suffix="%">0</b><span>Taze Çiçek</span></div>
 </div>
 </div></section>
 
@@ -76,11 +79,15 @@
 <li>✉️ info@ornek-adres.com</li>
 <li>🕘 Her gün 08:30 – 20:00</li>
 </ul>
-<form id="form" novalidate>
-<input id="ad" placeholder="Adınız Soyadınız" required>
-<input id="tel" type="tel" placeholder="Telefon">
-<select id="konu"><option>Çiçek Siparişi</option><option>Düğün / Nişan</option><option>Kurumsal Organizasyon</option><option>Diğer</option></select>
-<textarea id="msg" rows="4" placeholder="Mesajınız" required></textarea>
+<form id="form">
+<label class="sr-only" for="ad">Adınız Soyadınız</label>
+<input id="ad" name="ad" autocomplete="name" placeholder="Adınız Soyadınız" required>
+<label class="sr-only" for="tel">Telefon</label>
+<input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Telefon">
+<label class="sr-only" for="konu">Konu</label>
+<select id="konu" name="konu"><option>Çiçek Siparişi</option><option>Düğün / Nişan</option><option>Kurumsal Organizasyon</option><option>Diğer</option></select>
+<label class="sr-only" for="msg">Mesajınız</label>
+<textarea id="msg" name="msg" rows="4" placeholder="Mesajınız" required></textarea>
 <button class="btn" type="submit">Gönder</button>
 <div id="ok" role="status"></div>
 </form>
